@@ -1,0 +1,257 @@
+/* Рыбинск 4.0 · общая основа. Характер каждой концепции лежит в concepts.css */
+@font-face{font-family:Pro;src:url(media/Regular.woff2);font-display:swap}
+@font-face{font-family:Pro;src:url(media/SemiBold.woff2);font-weight:600 800;font-display:swap}
+@font-face{font-family:Corm;src:url(media/latin-normal.woff2);font-weight:300 700;font-display:swap}
+@font-face{font-family:Corm;src:url(media/cyrillic-normal.woff2);font-weight:300 700;unicode-range:U+0400-052F;font-display:swap}
+@font-face{font-family:Corm;src:url(media/latin-italic.woff2);font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:Corm;src:url(media/cyrillic-italic.woff2);font-weight:300 700;font-style:italic;unicode-range:U+0400-052F;font-display:swap}
+@font-face{font-family:Pen;src:url(media/script.woff2);font-display:swap}
+@font-face{font-family:Disp;src:url(media/display-latin.woff2);font-weight:100 900;font-stretch:62.5% 100%;font-display:swap}
+@font-face{font-family:Disp;src:url(media/display-cyrillic.woff2);font-weight:100 900;font-stretch:62.5% 100%;unicode-range:U+0400-052F,U+2116;font-display:swap}
+
+:root{--paper:#fbfaf4;--ink:#2b3125;--olive:#5f6d3c;--on-olive:#fbfaf4;--sage:#e9ecd9;--mist:#f2f3e8;--soft:#666c59;
+ --line:color-mix(in srgb,var(--ink) 17%,transparent);--pad:clamp(20px,5vw,88px);--bar:88px;--radius:999px;
+ --serif:Corm,Georgia,"Times New Roman",serif;--sans:Pro,system-ui,-apple-system,"Segoe UI",sans-serif;--disp:Disp,Corm,Georgia,serif;
+ --ease:cubic-bezier(.2,.7,.15,1);--out:cubic-bezier(.16,1,.3,1)}
+.winter{--paper:#f9f9f5;--sage:#e4e9df;--mist:#eff1ea;--olive:#586a48;--ink:#29322a}
+.night{--paper:#181d16;--ink:#f3ecd9;--olive:#d3d8a8;--on-olive:#1b2018;--sage:#222a1e;--mist:#1d231a;--soft:#b9b8a2}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,figure,dl,dd,ol,ul,blockquote{margin:0}
+ol,ul{padding:0;list-style:none}
+a,button{color:inherit;font:inherit;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+a,button{transition:color .3s,background-color .3s,border-color .3s,opacity .3s}
+img,video{display:block;max-width:100%}
+picture,picture img{display:block;width:100%;height:100%;object-fit:cover}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+:focus-visible{outline:2px solid var(--olive);outline-offset:4px}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--paper);padding:10px 16px}
+.skip:focus{left:8px}
+
+h1,h2,h3{font-family:var(--serif);font-weight:400;letter-spacing:-.03em;text-wrap:balance}
+h1 i,h2 i,h3 i{font-weight:400;color:var(--olive)}
+h2{font-size:clamp(40px,5.1vw,92px);line-height:1}
+.eyebrow{font:600 11px/1.5 var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--olive)}
+.lead{color:var(--soft);font-size:16px;max-width:40ch}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 30px;border-radius:var(--radius);background:var(--olive);color:var(--on-olive);border:1px solid var(--olive);font:600 15px/1.2 var(--sans);letter-spacing:.01em;white-space:nowrap}
+.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 38%,transparent)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.btn.small{min-height:44px;padding:0 22px;font-size:14px}
+.more,.under{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;padding-bottom:5px;border-bottom:1px solid currentColor}
+.more svg,.under svg{width:15px;height:15px}
+.more:hover,.under:hover,.meta:hover,.call:hover,nav a:hover{color:var(--olive)}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:12px 14px}
+.actions .more{margin-left:12px}
+.call,.meta{display:inline-flex;align-items:center;gap:9px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.meta svg{width:16px;height:16px}
+.season-note{display:inline-block;margin-top:16px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--soft)}
+.count{font:600 11px var(--sans);letter-spacing:.16em;color:var(--olive)}
+
+/* Шапка */
+.bar{position:absolute;inset:0 0 auto;z-index:20;height:var(--bar);padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:15px}
+.logo img{width:clamp(132px,11.4vw,184px);height:auto;filter:brightness(0)}
+.night .logo img{filter:brightness(0) invert(.93)}
+.bar nav{display:flex;gap:clamp(18px,2.4vw,42px)}
+.tools{display:flex;align-items:center;gap:22px}
+.burger{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);align-items:center;justify-content:center}
+.scrolled .bar{position:fixed;height:66px;background:var(--paper);border-bottom:1px solid var(--line);animation:stick .45s var(--ease)}
+.scrolled .bar .logo img{width:128px}
+@keyframes stick{from{transform:translateY(-100%)}}
+
+/* Первый экран: общая нижняя строка */
+.hero{position:relative;isolation:isolate}
+.hero-base{display:flex;align-items:center;justify-content:space-between;gap:8px 20px;min-height:64px;min-width:0;padding:0 var(--pad);border-top:1px solid var(--line);font-size:13.5px}
+.five{display:flex;align-items:center;gap:clamp(10px,1.7vw,30px);min-width:0}
+.five li{display:flex;align-items:center;flex:none}
+.five a{display:inline-flex;align-items:baseline;gap:8px;white-space:nowrap}
+.five a:hover{color:var(--olive)}
+.five small{font:600 10px var(--sans);letter-spacing:.08em;color:var(--olive)}
+
+main>section:not(.hero){padding:clamp(64px,9vw,150px) var(--pad)}
+.zoom{display:block;width:100%;overflow:hidden;cursor:zoom-in}
+.zoom img{transition:scale 1.2s var(--ease)}
+.zoom:hover img{scale:1.04}
+figcaption{font-size:14px}
+
+/* Файлы меню */
+.pdf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:clamp(36px,4.6vw,72px)}
+.pdf a{display:flex;align-items:center;gap:16px;min-height:78px;padding:14px 22px;border:1px solid var(--line);border-radius:min(var(--radius),12px)}
+.pdf a span{display:grid;font-weight:600;font-size:16px;margin-right:auto}
+.pdf small{font-weight:400;font-size:13px;color:var(--soft)}
+.pdf a:hover{border-color:var(--olive);color:var(--olive)}
+
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.arrows button:hover{background:var(--ink);color:var(--paper)}
+.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(-1 * var(--pad));padding-inline:var(--pad);scroll-padding-inline:var(--pad)}
+.reel::-webkit-scrollbar{display:none}
+.reel>*{flex:none;scroll-snap-align:start}
+
+/* Поля брони */
+form{display:grid;grid-template-columns:1fr 1fr;gap:26px 22px}
+.label,label,.guests>span{font:600 11px/1.4 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--olive)}
+label{display:grid;gap:8px;min-width:0}
+.chips{display:flex;gap:8px}
+.chips button{min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:99px;font-size:15px}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chips button:disabled{opacity:.4;cursor:default}
+input,select{width:100%;min-width:0;height:46px;border:0;border-bottom:1px solid color-mix(in srgb,var(--ink) 42%,transparent);border-radius:0;background:transparent;color:var(--ink);font:18px var(--sans);letter-spacing:0;text-transform:none;padding:0}
+input:focus-visible,select:focus-visible{outline:0;border-bottom:2px solid var(--olive)}
+.night input,.night select{color-scheme:dark}
+.stepper{display:flex;align-items:center;gap:6px}
+.stepper button{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;flex:none}
+.stepper button:hover{background:var(--ink);color:var(--paper)}
+.stepper input{width:64px;border:0;text-align:center;font:500 30px var(--serif);appearance:textfield;-moz-appearance:textfield}
+.stepper input::-webkit-inner-spin-button{appearance:none}
+.check{grid-column:1/-1;display:flex;align-items:flex-start;gap:12px;font:15px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:var(--ink)}
+.check input{width:20px;height:20px;flex:none;accent-color:var(--olive);margin-top:1px}
+.check a{text-decoration:underline;text-underline-offset:3px}
+form>.btn{grid-column:1/-1;justify-self:start;min-width:240px}
+.form-error{grid-column:1/-1;color:#a03a24;font-size:15px}
+.night .form-error{color:#f0a48c}
+.form-error:empty{display:none}
+.draft{grid-column:1/-1;padding:24px;background:var(--mist);border-left:2px solid var(--olive);display:grid;gap:14px;scroll-margin-block:120px}
+.draft-text{font:500 clamp(19px,1.5vw,24px)/1.35 var(--serif);overflow-wrap:anywhere}
+.draft-actions{display:flex;flex-wrap:wrap;gap:10px}
+.draft-note,.honest{font-size:13px;color:var(--soft)}
+
+/* Контакты и подвал */
+footer{padding:clamp(56px,7vw,110px) var(--pad) 28px}
+.hours{display:grid;gap:6px;width:100%;max-width:280px}
+.hours div{display:grid;grid-template-columns:1fr auto;gap:2px 20px;color:var(--soft);font-size:15px;white-space:nowrap}
+.hours .now{color:var(--ink);font-weight:600}
+.hours .now::after{content:"сейчас";grid-column:1/-1;font:600 10px var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--olive);margin-bottom:6px}
+.chats{display:flex;flex-wrap:wrap;gap:8px}
+.chat{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border:1px solid var(--line);border-radius:99px;font-size:14px;font-weight:600}
+.chat:hover{border-color:var(--olive);color:var(--olive)}
+.chat svg{width:14px;height:14px}
+.map{margin-top:clamp(36px,4.4vw,64px)}
+.open-map{display:flex;align-items:center;justify-content:center;width:100%;height:clamp(150px,15vw,230px);background:linear-gradient(#f6f5ec99,#f6f5ec99),url(media/sea-sm.webp) center/cover}
+.night .open-map{background:linear-gradient(#141a14b0,#141a14b0),url(media/sea-sm.webp) center/cover}
+.open-map span{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;background:var(--paper);color:var(--ink);border-radius:var(--radius);font-weight:600;font-size:15px}
+.open-map:hover span{background:var(--ink);color:var(--paper)}
+.map iframe{display:block;width:100%;height:380px;border:0}
+.legal{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--soft)}
+.legal a{text-decoration:underline;text-underline-offset:3px}
+.demo{margin-left:auto;display:inline-flex;gap:14px}
+
+/* Окна */
+.dock{display:none}
+dialog{border:0;padding:56px 34px 38px;background:var(--paper);color:var(--ink);min-width:min(400px,92vw);max-width:94vw}
+dialog[open]{display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center}
+dialog::backdrop{background:#161a12d9}
+dialog .close{position:absolute;top:14px;right:14px;width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+dialog h2{font-size:40px}
+dialog nav{display:grid;gap:14px;font:500 30px/1.1 var(--serif)}
+body:has(dialog[open]){overflow:hidden}
+#lightbox{background:none;padding:0;width:min(1180px,94vw);max-height:96svh;color:#fff;overflow:hidden;gap:14px}
+#lightbox::backdrop{background:#0b0f0aef}
+#lightbox img{width:100%;height:80svh;object-fit:contain}
+#lightbox .close{top:0;right:0;z-index:2}
+#lightbox button{width:44px;height:44px;border-radius:50%;background:#1a1f1799;display:flex;align-items:center;justify-content:center}
+#lightbox div{display:flex;align-items:center;justify-content:center;gap:22px;font-size:14px}
+
+/* ---------- Движение текста ----------
+   Класс .motion ставит скрипт, только если гость не просил уменьшить движение. */
+.w{display:inline-block}
+.w>span{display:inline-block}
+@media(prefers-reduced-motion:no-preference){
+ /* rise: строка поднимается из-за своего нижнего края */
+ .motion [data-t=rise] .w{overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+ .motion [data-t=rise] .w>span{transform:translateY(112%);transition:transform 1.15s var(--out) calc(var(--l,0) * 110ms + var(--i) * 14ms + var(--d,0ms))}
+ .motion [data-t=rise].in .w>span{transform:none}
+
+ /* fade: слова проявляются по очереди */
+ .motion [data-t=fade] .w>span{opacity:0;transform:translateY(.4em);transition:opacity .9s ease calc(var(--i) * 22ms + var(--d,0ms)),transform .9s var(--out) calc(var(--i) * 22ms + var(--d,0ms))}
+ .motion [data-t=fade].in .w>span{opacity:1;transform:none}
+
+ /* write: буквы появляются одна за другой, как под пером */
+ .motion [data-t=write] .c{opacity:0;transition:opacity .01s linear calc(var(--c) * var(--pace,26ms) + var(--d,0ms))}
+ .motion [data-t=write].in .c{opacity:1}
+
+ /* track: буквы сходятся от разрядки к плотному набору, проявляясь от середины строки. Сдвиг идёт через transform, строки не перескакивают */
+ .motion [data-t=track] .c{display:inline-block;opacity:0;transform:translateX(calc((var(--c) - var(--n) / 2) * .17em));
+  transition:opacity 1s ease calc(max(var(--c) - var(--n) / 2,var(--n) / 2 - var(--c)) * 24ms + var(--d,0ms)),transform 1.7s var(--out) calc(max(var(--c) - var(--n) / 2,var(--n) / 2 - var(--c)) * 14ms + var(--d,0ms))}
+ .motion [data-t=track].in .c{opacity:1;transform:none}
+
+ /* focus: наводится резкость */
+ .motion [data-t=focus] .w>span{opacity:0;filter:blur(.32em);transform:scale(1.12);transition:opacity .9s ease calc(var(--i) * 90ms + var(--d,0ms)),filter 1.2s ease calc(var(--i) * 90ms + var(--d,0ms)),transform 1.4s var(--out) calc(var(--i) * 90ms + var(--d,0ms))}
+ .motion [data-t=focus].in .w>span{opacity:1;filter:none;transform:none}
+
+ /* sub: слова встают по одному, как реплика в субтитрах */
+ .motion [data-t=sub] .w>span{opacity:0;transition:opacity .16s linear calc(var(--i) * 70ms + var(--d,0ms))}
+ .motion [data-t=sub].in .w>span{opacity:1}
+
+ /* flip: слова переворачиваются из плоскости листа */
+ .motion [data-t=flip]{perspective:900px}
+ .motion [data-t=flip] .w>span{opacity:0;transform:rotateX(-82deg) translateY(.18em);transform-origin:50% 100%;transition:opacity .5s ease calc(var(--i) * 75ms + var(--d,0ms)),transform 1s var(--out) calc(var(--i) * 75ms + var(--d,0ms))}
+ .motion [data-t=flip].in .w>span{opacity:1;transform:none}
+
+ /* slide: строки выезжают из корешка */
+ .motion [data-t=slide] .w{overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+ .motion [data-t=slide] .w>span{transform:translateX(-104%);transition:transform 1s var(--out) calc(var(--l,0) * 120ms + var(--d,0ms))}
+ .motion [data-t=slide].in .w>span{transform:none}
+
+ /* Блоки без текста: фото, линейки, штемпель */
+ .motion [data-r=photo]{clip-path:inset(0 0 100% 0);transition:clip-path 1.4s var(--out) var(--d,0ms)}
+ .motion [data-r=photo].in{clip-path:inset(0)}
+ .motion [data-r=photo] img{scale:1.12;transition:scale 2.2s var(--out) var(--d,0ms)}
+ .motion [data-r=photo].in img{scale:1}
+ .motion [data-r=side]{clip-path:inset(-30% 100% -30% 0);transition:clip-path 1.3s var(--out) var(--d,0ms)}
+ .motion [data-r=side].in{clip-path:inset(-30% -5% -30% 0)}
+ .motion [data-r=line]{transform:scaleX(0);transform-origin:left;transition:transform 1.3s var(--out) var(--d,0ms)}
+ .motion [data-r=line].in{transform:none}
+ .motion [data-r=fade]{opacity:0;translate:0 18px;transition:opacity .9s ease var(--d,0ms),translate 1s var(--out) var(--d,0ms)}
+ .motion [data-r=fade].in{opacity:1;translate:0}
+ .motion [data-r=stamp]{opacity:0;scale:1.7;rotate:-24deg;transition:opacity .25s ease var(--d,0ms),scale .5s cubic-bezier(.3,1.4,.5,1) var(--d,0ms),rotate .5s var(--out) var(--d,0ms)}
+ .motion [data-r=stamp].in{opacity:.9;scale:1;rotate:9deg}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+@media(max-width:1360px){
+ .hero-base{flex-wrap:wrap;padding-block:12px}
+ .hero-base .five{order:-1;width:100%;justify-content:space-between}
+}
+@media(max-width:1100px){
+ :root{--bar:76px}
+ .bar nav{display:none}
+ .burger{display:flex}
+}
+@media(max-width:760px){
+ :root{--bar:68px;--pad:20px}
+ body{font-size:16px;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ html{scroll-padding-top:64px}
+ .tools .call,.tools .btn{display:none}
+ .logo img{width:126px}
+ .scrolled .bar{height:60px}
+ .scrolled .bar .logo img{width:116px}
+ h2{font-size:clamp(38px,11vw,54px)}
+ .hero .actions .btn{display:none}
+ .hero .actions .more{margin:0}
+ /* Пять преимуществ на телефоне видны целиком: сетка в две колонки вместо строки с прокруткой */
+ .hero-base{flex-direction:column;align-items:stretch;gap:10px;min-height:0;padding-block:14px;font-size:13px}
+ .hero .five{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;width:auto;order:-1;font-size:13px}
+ .hero .five a{white-space:normal}
+ main>section:not(.hero){padding-block:58px}
+ .pdf{grid-template-columns:1fr;gap:8px;margin-top:30px}
+ .pdf a{min-height:64px;padding:10px 16px}
+ .arrows button{width:44px;height:44px}
+ .reel{gap:10px}
+ form{grid-template-columns:1fr;gap:22px}
+ .chips button{flex:1}
+ input,select{font-size:17px;height:48px}
+ form>.btn{justify-self:stretch}
+ .draft{padding:18px}
+ .draft-actions .btn{flex:1 1 100%}
+ footer{padding:48px var(--pad) 26px}
+ .map iframe{height:300px}
+ .demo{margin-left:0;flex-wrap:wrap}
+ .dock{position:fixed;inset:auto 0 0;z-index:25;display:flex;gap:6px;padding:10px 10px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid var(--line)}
+ .dock>*{flex:1;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:1px solid var(--line);border-radius:min(var(--radius),14px);background:var(--paper);font:600 12px var(--sans)}
+ .dock .btn{flex:1.8;flex-direction:row;font-size:15px;background:var(--olive);border-color:var(--olive);padding:0 8px}
+ dialog{padding:52px 22px 30px}
+}
